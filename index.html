@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>משימות הבית</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="toast"></div>
+
+<div id="login" class="login">
+  <div class="panel">
+    <div class="heroIcon">✅</div>
+    <h2>משימות הבית</h2>
+    <p>בחר מי נכנס עכשיו</p>
+    <div id="loginUsers" class="login-grid"></div>
+
+    <button class="secondary big" onclick="toggleCreate()">+ יצירת משתמש חדש</button>
+
+    <div id="createBox" class="box hidden">
+      <h3>משתמש חדש</h3>
+      <input id="newName" placeholder="שם המשתמש">
+      <select id="newRole"><option value="child">ילד</option><option value="parent">הורה / מנהל</option></select>
+      <input id="newPin" type="password" placeholder="קוד להורה בלבד">
+      <button onclick="createUser()">שמור משתמש</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+<header>
+  <div class="top-title">
+    <div>
+      <h1>משימות הבית</h1>
+      <p>משימות, נקודות ופרסים למשפחה</p>
+    </div>
+    <div class="avatar" id="avatarBox">🙂</div>
+  </div>
+
+  <div class="userbar">
+    <span>מחובר: <b id="userLabel"></b><small id="roleLabel"></small></span>
+    <button onclick="logout()">החלף</button>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card"><b id="openCount">0</b><span>פתוחות</span></div>
+  <div class="card"><b id="pointsCount">0</b><span>נקודות</span></div>
+  <div class="card"><b id="streakCount">0</b><span>רצף 🔥</span></div>
+  <div class="card"><b id="levelCount">1</b><span>רמה 🏆</span></div>
+</div>
+
+<section id="today" class="screen active">
+  <h2>מה על הפרק היום</h2>
+  <div id="childMotivation" class="motivation"></div>
+  <div id="todayList"></div>
+</section>
+
+<section id="tasks" class="screen">
+  <div class="box admin">
+    <h2>משימה חדשה</h2>
+    <input id="taskName" placeholder="לדוגמה: לסדר חדר">
+    <select id="taskUser"></select>
+    <div class="row"><input id="taskDate" type="date"><input id="taskTime" type="time"></div>
+    <select id="taskDuration"><option value="">ללא זמן מוגדר</option><option value="15">15 דקות</option><option value="30">30 דקות</option><option value="60">שעה</option></select>
+    <select id="taskPriority"><option value="normal">רגילה</option><option value="high">דחוף</option><option value="low">קליל</option></select>
+    <button onclick="addTask()">הוסף משימה</button>
+  </div>
+  <h2>כל המשימות</h2>
+  <div id="allTasks"></div>
+</section>
+
+<section id="family" class="screen"><h2>מי עושה מה</h2><div id="familyList"></div></section>
+<section id="stats" class="screen"><h2>ניקוד והתקדמות</h2><div id="statsList"></div></section>
+
+<section id="shop" class="screen">
+  <h2>חנות הפרסים</h2>
+  <div class="grid"><div class="card"><b id="wallet">0</b><span>כמה יש לי</span></div><div class="card"><b id="spent">0</b><span>כמה בזבזתי</span></div></div>
+  <div class="box admin"><input id="rewardName" placeholder="פרס חדש"><div class="row"><input id="rewardCost" type="number" placeholder="עלות"><input id="rewardEmoji" placeholder="🎁"></div><button onclick="addReward()">הוסף שובר</button></div>
+  <h2>מה אפשר לקנות</h2><div id="shopList"></div>
+  <h2>מה קניתי</h2><div id="couponsList"></div>
+</section>
+
+<section id="settings" class="screen admin"><h2>ניהול משתמשים והרשאות</h2><div id="usersAdmin"></div></section>
+</div>
+
+<nav>
+<button id="navtoday" onclick="show('today')" class="active">🏠<span>היום</span></button>
+<button id="navtasks" onclick="show('tasks')">✅<span>משימות</span></button>
+<button id="navfamily" onclick="show('family')">👨‍👩‍👧<span>משפחה</span></button>
+<button id="navstats" onclick="show('stats')">🏆<span>ניקוד</span></button>
+<button id="navshop" onclick="show('shop')">🎁<span>חנות</span></button>
+<button id="navsettings" class="admin" onclick="show('settings')">⚙️<span>ניהול</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
